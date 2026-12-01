@@ -1,0 +1,79 @@
+name: streaming-p2
+services:
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v26.2.7
+    command:
+      - redpanda
+      - start
+      - --mode
+      - dev-container
+      - --smp
+      - "1"
+      - --memory
+      - 1G
+      - --reserve-memory
+      - 0M
+      - --kafka-addr
+      - internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr
+      - internal://redpanda:9092,external://localhost:19092
+      - --set
+      - redpanda.auto_create_topics_enabled=true
+    ports:
+      - "19092:19092"
+    volumes:
+      - redpanda_data:/var/lib/redpanda/data
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo_password
+      POSTGRES_DB: telemetry
+      TZ: UTC
+    ports:
+      - "15432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demo -d telemetry"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  processor:
+    build: .
+    command: ["python", "-u", "-m", "app.consumer"]
+    restart: unless-stopped
+    environment: &app_env
+      KAFKA_BOOTSTRAP: redpanda:9092
+      TOPIC: deliveries
+      POSTGRES_DSN: postgresql://demo:demo_password@postgres:5432/telemetry
+      PYTHONUNBUFFERED: "1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redpanda:
+        condition: service_started
+
+  producer:
+    build: .
+    profiles: ["tools"]
+    command: ["python", "-m", "app.producer"]
+    environment: *app_env
+    depends_on:
+      - redpanda
+
+  report:
+    build: .
+    profiles: ["tools"]
+    command: ["python", "-m", "app.report"]
+    environment: *app_env
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  redpanda_data:
+  postgres_data:

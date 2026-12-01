@@ -1,0 +1,22 @@
+processor-1  | 2026-11-21 07:31:57,641 INFO Готов к обработке. Offset подтверждается только после COMMIT PostgreSQL
+processor-1  | 2026-11-21 07:31:57,795 WARNING Kafka: KafkaError{code=UNKNOWN_TOPIC_OR_PART,val=3,str="Subscribed topic not available: deliveries: Broker: Unknown topic or partition"}
+processor-1  | 2026-11-21 07:33:54,213 INFO partition=0 offset=0: inserted
+processor-1  | 2026-11-21 07:33:54,215 INFO partition=0 offset=1: inserted
+processor-1  | 2026-11-21 07:33:54,217 INFO partition=0 offset=2: inserted
+processor-1  | 2026-11-21 07:33:54,218 INFO partition=0 offset=3: inserted
+processor-1  | 2026-11-21 07:33:54,219 INFO partition=0 offset=4: inserted
+processor-1  | 2026-11-21 07:33:54,220 INFO partition=0 offset=5: inserted
+processor-1  | 2026-11-21 07:33:54,223 INFO partition=0 offset=6: duplicate
+processor-1  | 2026-11-21 07:33:54,224 INFO partition=0 offset=7: inserted
+processor-1  | 2026-11-21 07:33:54,225 INFO partition=0 offset=8: duplicate
+processor-1  | 2026-11-21 07:33:54,227 INFO partition=0 offset=9: invalid
+processor-1  | 2026-11-21 07:37:23,102 INFO partition=0 offset=10: duplicate
+processor-1  | 2026-11-21 07:37:23,105 INFO partition=0 offset=11: duplicate
+processor-1  | 2026-11-21 07:37:23,108 INFO partition=0 offset=12: duplicate
+processor-1  | 2026-11-21 07:37:23,109 INFO partition=0 offset=13: duplicate
+processor-1  | 2026-11-21 07:37:23,111 INFO partition=0 offset=14: duplicate
+processor-1  | 2026-11-21 07:37:23,113 INFO partition=0 offset=15: duplicate
+processor-1  | 2026-11-21 07:37:23,114 INFO partition=0 offset=16: duplicate
+processor-1  | 2026-11-21 07:37:23,116 INFO partition=0 offset=17: duplicate
+processor-1  | 2026-11-21 07:37:23,118 INFO partition=0 offset=18: duplicate
+processor-1  | 2026-11-21 07:37:23,119 INFO partition=0 offset=19: invalid

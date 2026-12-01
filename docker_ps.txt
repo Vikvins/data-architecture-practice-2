@@ -1,0 +1,4 @@
+CONTAINER ID   IMAGE                                               COMMAND                  CREATED         STATUS                   PORTS                                             NAMES
+461ab8d7e2fa   streaming-p2-processor                              "python -u -m app.co…"   7 minutes ago   Up 7 minutes                                                               streaming-p2-processor-1
+57479745679b   postgres:16-alpine                                  "docker-entrypoint.s…"   7 minutes ago   Up 7 minutes (healthy)   0.0.0.0:15432->5432/tcp, [::]:15432->5432/tcp     streaming-p2-postgres-1
+57e4f68319a6   docker.redpanda.com/redpandadata/redpanda:v26.2.7   "/entrypoint.sh redp…"   7 minutes ago   Up 7 minutes             0.0.0.0:19092->19092/tcp, [::]:19092->19092/tcp   streaming-p2-redpanda-1
